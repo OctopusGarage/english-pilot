@@ -1,6 +1,9 @@
 import { chmodSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
+import { type EnglishPilotMcpToolDefinition, listMcpToolDefinitions } from '../../src/adapters/mcp-tool-catalog.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { runCli } from '../../src/adapters/cli.js';
 import { handleMcpToolCall, handleMcpToolCallAsync, listMcpTools } from '../../src/adapters/mcp-server.js';
@@ -87,6 +90,34 @@ describe('MCP tools', () => {
       'english_voice_practice_from_audio',
       'english_coaching_context',
     ]);
+  });
+
+  it('preserves the public catalog order, descriptions and parameters over stdio', async () => {
+    const catalog: readonly EnglishPilotMcpToolDefinition[] = listMcpToolDefinitions();
+    const server = createMcpServer();
+    const client = new Client({ name: 'catalog-compatibility', version: '1' });
+    const [a, b] = InMemoryTransport.createLinkedPair();
+    try {
+      await server.connect(b);
+      await client.connect(a);
+      const { tools } = await client.listTools();
+      expect(
+        tools.map(({ name, description, inputSchema }) => ({
+          name,
+          description,
+          params: Object.keys(inputSchema.properties ?? {}).sort(),
+        })),
+      ).toEqual(
+        catalog.map(({ name, description, inputSchema }) => ({
+          name,
+          description,
+          params: Object.keys(inputSchema).sort(),
+        })),
+      );
+    } finally {
+      await client.close();
+      await server.close();
+    }
   });
 
   it('creates the stdio MCP server from the published tool registry', () => {
