@@ -47,12 +47,12 @@ describe('Dependabot auto-merge workflow', () => {
     expect(manifest.devDependencies.yaml).toBe('^2.9.0');
   });
 
-  it('locks the MCP SDK at the audited safe release', () => {
+  it('locks the MCP SDK to the expected patch release', () => {
     const lockfile = parse(readFileSync(join(root, 'pnpm-lock.yaml'), 'utf8')) as PnpmLock;
 
-    expect(Object.keys(lockfile.snapshots).some((key) => key.startsWith('@modelcontextprotocol/sdk@1.32.1'))).toBe(
-      true,
-    );
+    const sdk = Object.keys(lockfile.snapshots).filter((key) => key.startsWith('@modelcontextprotocol/sdk@'));
+    expect(sdk.length).toBeGreaterThan(0);
+    for (const key of sdk) expect(key.split('(')[0]).toBe('@modelcontextprotocol/sdk@1.32.2');
   });
 
   it('handles Dependabot pull-request lifecycle events and identities', () => {

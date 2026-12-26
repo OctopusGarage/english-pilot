@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+here=$(CDPATH='' cd -P "$(dirname "$0")" && pwd)
+launcher="$here/target/release/mcp-stdio"
+root=$(CDPATH='' cd -P "$here/../.." && pwd)
+node=$(command -v node)
+catalog="$here/target/release/catalog.json"
+set -- "$node" "$root/dist/src/bin/english-pilot.js" serve --mcp "$@"
+if [ -x "$launcher" ] && [ -r "$catalog" ]; then
+    exec "$launcher" --catalog "$catalog" -- "$@"
+fi
+exec "$@"

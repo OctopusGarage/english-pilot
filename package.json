@@ -28,6 +28,7 @@
   },
   "scripts": {
     "build": "rm -rf dist && tsc && chmod +x dist/src/bin/english-pilot.js",
+    "build:mcp-native": "pnpm run build && tools/mcp-stdio/build",
     "audit": "pnpm audit --audit-level=moderate",
     "ci": "pnpm run audit && pnpm run project-health",
     "depcruise": "depcruise src --config .dependency-cruiser.cjs",

@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+here=$(CDPATH='' cd -P "$(dirname "$0")" && pwd)
+cd "$here"
+cargo build --locked --release --target-dir target
+root=$(CDPATH='' cd -P ../.. && pwd)
+python3 catalog.py "$(command -v node)" "$root/dist/src/bin/english-pilot.js" serve --mcp

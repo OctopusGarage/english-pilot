@@ -5,3 +5,4 @@ coverage/
 .git/
 *.sqlite
 *.jsonl
+tools/mcp-stdio/target/
