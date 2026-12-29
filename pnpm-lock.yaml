@@ -7,6 +7,7 @@ settings:
 overrides:
   typed-rest-client>qs: ^6.16.0
   semver@7: ^7.8.6
+  minimatch@10: ^11.0.8
 
 importers:
   .:
@@ -545,6 +546,10 @@ packages:
     peerDependenciesMeta:
       '@types/node':
         optional: true
+
+  '@isaacs/nonrecursive-glob-match@1.1.14':
+    resolution:
+      { integrity: sha512-eqjzNmPw1AyLqUOgS+CPLPCYk05vmZ1yXZeUg+Mv0Fg2YTCtPWVT87/Mf9Ybmhdvp4MSpUQofsme45w6pj+p9Q== }
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution:
@@ -1333,9 +1338,9 @@ packages:
       { integrity: sha512-Ifk1KcLrxaGt1occQagQNFNNOqRt1LFuehEnHHzB8Z6cRgIxRU1TBaiIsUiCdA+gy5PL7Y1IX31DNKkRmxtXjQ== }
     engines: { node: '>=18' }
 
-  brace-expansion@5.0.12:
+  brace-expansion@5.1.6:
     resolution:
-      { integrity: sha512-YovQ3rzhaLMIrDjNDMkNS01tea93qhEhG5xy8f6+R0l+dw3Ki+5sCoIoI942iuLZTHWogWktgwVDhU09iNEimQ== }
+      { integrity: sha512-5lEFQ+l0ycwynRkc7f9Cny32Pe2tmBvE2G7qtlXR+bFo270j9N0v5pUDuJQDzbzFPwVjEEijs70FMeAnv4bsSw== }
     engines: { node: 20 || >=22 }
 
   browserslist@4.28.9:
@@ -2232,10 +2237,10 @@ packages:
     resolution:
       { integrity: sha512-UtJcAD4yEaGtjPezWuO9wC4nwUnVH/8/Im3yEHQP4b67cXlD/Qr9hdITCU1xDbSEXg2XKNaP8jsReV7vQd00/A== }
 
-  minimatch@10.2.6:
+  minimatch@11.0.30:
     resolution:
-      { integrity: sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A== }
-    engines: { node: 18 || 20 || >=22 }
+      { integrity: sha512-7jF/p7FDA/FuNluiP75H1ZBHTpJLQNAVOv4GLorK2Dua+jONERuMawbEJ3Za5UHmK4RxIe4Nth/44zpMQDD+uw== }
+    engines: { node: 20 || >=22 }
 
   minimist@1.2.8:
     resolution:
@@ -3234,7 +3239,7 @@ snapshots:
     dependencies:
       '@eslint/object-schema': 3.0.5
       debug: 4.4.3
-      minimatch: 10.2.6
+      minimatch: 11.0.30
     transitivePeerDependencies:
       - supports-color
 
@@ -3395,6 +3400,8 @@ snapshots:
   '@inquirer/type@4.1.1(@types/node@20.19.43)':
     optionalDependencies:
       '@types/node': 20.19.43
+
+  '@isaacs/nonrecursive-glob-match@1.1.14': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
@@ -3697,7 +3704,7 @@ snapshots:
       execa: 9.6.1
       json-rpc-2.0: 1.8.0
       lodash.groupby: 4.6.0
-      minimatch: 10.2.6
+      minimatch: 11.0.30
       mutation-server-protocol: 0.4.1
       mutation-testing-elements: 3.7.3
       mutation-testing-metrics: 3.7.3
@@ -3841,7 +3848,7 @@ snapshots:
       '@typescript-eslint/types': 8.70.0
       '@typescript-eslint/visitor-keys': 8.70.0
       debug: 4.4.3
-      minimatch: 10.2.6
+      minimatch: 11.0.30
       semver: 7.8.6
       tinyglobby: 0.2.17
       ts-api-utils: 2.5.0(typescript@5.9.3)
@@ -4015,7 +4022,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  brace-expansion@5.0.12:
+  brace-expansion@5.1.6:
     dependencies:
       balanced-match: 4.0.4
 
@@ -4221,7 +4228,7 @@ snapshots:
       imurmurhash: 0.1.4
       is-glob: 4.0.3
       json-stable-stringify-without-jsonify: 1.0.1
-      minimatch: 10.2.6
+      minimatch: 11.0.30
       natural-compare: 1.4.0
       optionator: 0.9.4
     optionalDependencies:
@@ -4709,9 +4716,10 @@ snapshots:
 
   minimalistic-assert@1.0.1: {}
 
-  minimatch@10.2.6:
+  minimatch@11.0.30:
     dependencies:
-      brace-expansion: 5.0.12
+      '@isaacs/nonrecursive-glob-match': 1.1.14
+      brace-expansion: 5.1.6
 
   minimist@1.2.8: {}
 
