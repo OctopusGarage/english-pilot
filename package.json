@@ -106,7 +106,8 @@
   "pnpm": {
     "overrides": {
       "typed-rest-client>qs": "^6.16.0",
-      "semver@7": "^7.8.6"
+      "semver@7": "^7.8.6",
+      "minimatch@10": "^11.0.8"
     }
   }
 }
