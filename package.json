@@ -81,7 +81,7 @@
     "@stryker-mutator/vitest-runner": "^9.6.1",
     "@types/node": "^20.19.0",
     "@types/qrcode-terminal": "^0.12.2",
-    "@vitest/coverage-v8": "^4.1.10",
+    "@vitest/coverage-v8": "^4.1.12",
     "dependency-cruiser": "^18.0.0",
     "eslint": "^10.6.0",
     "husky": "^9.1.7",
@@ -90,7 +90,7 @@
     "prettier": "^3.9.4",
     "typescript": "^5.5.0",
     "typescript-eslint": "^8.63.0",
-    "vitest": "^4.1.10",
+    "vitest": "^4.1.12",
     "yaml": "^2.9.0"
   },
   "dependencies": {
@@ -105,7 +105,8 @@
   },
   "pnpm": {
     "overrides": {
-      "typed-rest-client>qs": "^6.16.0"
+      "typed-rest-client>qs": "^6.16.0",
+      "semver@7": "^7.8.6"
     }
   }
 }
