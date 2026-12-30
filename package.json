@@ -97,7 +97,7 @@
     "@larksuiteoapi/node-sdk": "^1.70.0",
     "@modelcontextprotocol/sdk": "^1.32.0",
     "qrcode-terminal": "^0.12.0",
-    "zod": "^3.25.76"
+    "zod": "^4.6.7"
   },
   "overrides": {
     "axios": "^1.22.0",
@@ -106,7 +106,8 @@
   "pnpm": {
     "overrides": {
       "typed-rest-client>qs": "^6.16.0",
-      "semver@7": "^7.8.6"
+      "semver@7": "^7.8.6",
+      "minimatch@10": "^11.0.8"
     }
   }
 }
